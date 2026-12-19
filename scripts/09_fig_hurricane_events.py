@@ -6,7 +6,8 @@
       is months 7-12, used for the event slopes. Curves stop before the next event or at the
       end of the record (Table 2).
 (f)   Cell-level change in K_c,act 7-12 months after each event per +10 kt of peak wind (95%
-      interval), against the nine placebo Septembers given the same wind field.
+      interval), against the nine placebo Septembers given the same wind field and the central
+      95% of the slopes from all 136 event-free placebo months (script 33).
 
 Reads  data/processed/series/openet_cells_*.csv and fawn_eto_cells_windclim.csv (through script
        08), hurricane_exposure.csv, hurricane_wind_gradient.csv
@@ -93,10 +94,10 @@ def main():
         ax.plot(ks, est, color=col, lw=1.5, zorder=3)
         med = wind.groupby("tercile", observed=True)["peak_kt"].median()
         ax.text(0.98, 0.04, f"{med['high']:.0f} vs {med['low']:.0f} kt", transform=ax.transAxes,
-                ha="right", va="bottom", fontsize=6.2, color=fs.INK_2)
+                ha="right", va="bottom", fontsize=7.2, color=fs.INK_2)
         if ev["last"] < 36:
             end = "end of\nrecord" if name == names_all[-1] else "next\nevent"
-            ax.text(ks.max() + 0.8, est[-1], end, fontsize=5.6, color=fs.MUTED, va="center")
+            ax.text(ks.max() + 0.8, est[-1], end, fontsize=7, color=fs.MUTED, va="center")
         ax.set_xlim(-12.5, 37)
         ax.set_xticks([-12, 0, 12, 24, 36])
         ax.set_ylim(-14, 11)
@@ -105,13 +106,20 @@ def main():
         if letter in "de":
             ax.set_xlabel("Months since landfall")
         fs.panel(ax, letter, SHORT[name])
-    flat[0].text(9.5, 10.5, "months\n7–12", fontsize=5.6, color=fs.MUTED, ha="center", va="top")
+    flat[0].text(9.5, 10.5, "months\n7–12", fontsize=7, color=fs.MUTED, ha="center", va="top")
 
     # (f) Event slopes against placebo slopes.
     ax = flat[5]
     names = list(s08.EVENTS)
     col = "slope_7-12_per10kt"
+    # Central 95% of the slopes from all 136 event-free placebo months (script 33).
+    ext = pd.read_csv(fs.PROC / "hurricane_placebo_extended.csv")
+    ext = ext[(ext["window"] == "7-12") & (ext["exposure"] == "wind10")]
     for i, name in enumerate(names):
+        q = ext.loc[ext["event"] == name, "slope"]
+        if len(q):
+            lo, hi = np.percentile(q, [2.5, 97.5])
+            ax.fill_between([lo, hi], i - 0.3, i + 0.3, color=fs.WASH, lw=0, zorder=1)
         pl = grad[grad["event"].str.startswith("placebo") & grad["event"].str.endswith(f"with {name} wind")]
         ax.scatter(100 * pl[col], np.full(len(pl), i) + RNG.uniform(-0.12, 0.12, len(pl)), s=9,
                    facecolor="white", edgecolor=fs.MUTED, lw=0.7, zorder=2)
@@ -123,14 +131,15 @@ def main():
     ax.set_yticks(range(len(names)))
     ax.set_yticklabels(["2004 storms" if n.startswith("2004")
                         else n.split(" (")[1].rstrip(")").replace(", ", "/") for n in names])
-    ax.set_ylim(len(names) + 0.75, -0.6)
+    ax.set_ylim(len(names) + 1.55, -0.6)
     ax.tick_params(axis="y", length=0)
     ax.grid(axis="y", visible=False)
     ax.grid(axis="x", color=fs.GRID, lw=0.6)
     ax.set_xlabel("ΔK$_{c,act}$ per +10 kt, months 7–12 (%)")
+    ax.fill_between([], [], [], color=fs.WASH, lw=0, label="136 placebo months, 95%")
     ax.scatter([], [], s=9, facecolor="white", edgecolor=fs.MUTED, lw=0.7, label="9 placebo Septembers")
     ax.scatter([], [], s=30, color=fs.INK, label="event, 95% interval")
-    ax.legend(loc="lower left", fontsize=6, bbox_to_anchor=(-0.02, -0.03), handletextpad=0.2,
+    ax.legend(loc="lower left", fontsize=7, bbox_to_anchor=(-0.02, -0.03), handletextpad=0.2,
               ncol=1, labelspacing=0.3)
     fs.panel(ax, "f", "Gradient vs. placebos")
     fs.save(fig, "fig_hurricane_events")

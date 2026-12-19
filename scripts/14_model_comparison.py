@@ -43,7 +43,9 @@ def first_year(g):
 def main():
     s03 = load("s03", "03_summarize_series.py")
     s19 = load("s19", "19_trend_robustness.py")
-    tower = pd.read_csv(PROC / "tower_metrics.csv").set_index("model")
+    tower = pd.read_csv(PROC / "tower_metrics.csv")
+    # Whole public record of the tower (May 2004 - July 2010; script 12).
+    tower = tower[tower["window"] == "May 2004-Jul 2010"].set_index("model")
     rows = []
     # Common support: the cell-years present for all seven products (2001-2025, since DisALEXI
     # starts in January 2001), so every product is compared on the same cells, years and weights.
@@ -141,11 +143,11 @@ def plot(out, tower):
     axes[0].tick_params(axis="y", length=0)
     axes[0].set_ylim(len(order) - 0.5, -0.9)
     axes[0].text(-0.02, 1.0, "Product  tower bias", transform=axes[0].transAxes, ha="right",
-                 va="bottom", fontsize=6.3, color=fs.MUTED)
+                 va="bottom", fontsize=7.2, color=fs.MUTED)
     handles = [Line2D([], [], marker="o", ls="", color=fs.INK, ms=5, label="All cells"),
                Line2D([], [], marker="o", ls="", mfc="white", mec=ridge, mew=1.1, ms=5, label="Ridge"),
                Line2D([], [], color=fs.MUTED, lw=0.9, label="95% interval")]
-    fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=6.8, bbox_to_anchor=(0.58, 0.0))
+    fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=7.6, bbox_to_anchor=(0.58, 0.0))
     fs.save(fig, "fig_model_comparison")
 
 if __name__ == "__main__":

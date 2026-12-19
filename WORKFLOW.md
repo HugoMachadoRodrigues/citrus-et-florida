@@ -170,6 +170,63 @@ radiation rises ~2%/decade, while ERA5-Land shows neither.
     `23_structure_soil.py naip`, with one rounding rule (half away from zero); writes
     `manuscript/tables_canopy.md`.
 
+### First revision (2026-12-18)
+
+Script 12 now uses the full NWIS record of the Arcadia tower (5 May 2004 to 10 August 2010;
+75 complete months) and also writes the bias by calendar month and by year and the change
+between 2004–2006 and 2008–2010 (`tower_bias_by_month.csv`, `tower_bias_by_year.csv`,
+`tower_change.csv`).
+
+27. `scripts/27_sentinel2_greenness.py` — Earth Engine: Sentinel-2 surface reflectance
+    (10 m) winter (December–February) and monthly NDVI composites over each cell's
+    persistent-citrus pixels, 2016–2026. Writes `s2_ndvi_hist_cells.csv`.
+28. `scripts/28_cdl_citrus_area.py` — Earth Engine: citrus area mapped by the CDL each year
+    (2008–2025) in the citrus belt, against the persistent mask. Writes `cdl_citrus_area.csv`.
+29. `scripts/29_reference_points.py` — 240 reference points (80 per region) for the NAIP canopy
+    index. `sample` (Earth Engine) draws the points and cuts the NAIP chips of 2005, 2019 and
+    2023 into numbered sheets in random order, without the index class
+    (`data/processed/reference_sheets/`); `score` compares the labels
+    (`reference_labels.csv`) with the index: accuracy, precision, recall and F1 of the crown
+    class, the commission due to green vegetation, the paired change in crown share, and the
+    2005 land use. Writes `reference_points.csv`, `reference_scores.csv`,
+    `reference_change.csv`, `reference_landuse_2005.csv`.
+30. `scripts/30_wind_alternatives.py` — four alternative treatments of the FAWN wind record
+    (detrended wind; station climatology scaled by the daily anomaly of ERA5-Land or gridMET
+    wind; the FAO-56 default of 2 m s⁻¹). `fetch` (Earth Engine) extracts the reanalysis wind
+    at the stations; the other steps rebuild station and cell ET₀ and the main results.
+    Writes `wind_*.csv`, `fawn_station_monthly_wind_alt.csv` and
+    `series/fawn_eto_cells_<treatment>.csv`.
+31. `scripts/31_revision_sensitivity.py` — the sensitivity analyses of the first revision:
+    coverage figures, missing-data treatments, ET corrected by the tower bias, temporal and
+    spatial block sizes, autocorrelation and spatial correlogram, effective number of cells,
+    Bonferroni intervals, consistency across products, the cell threshold, variants of
+    Equation (6) and the NAIP flight date. Writes `rev_*.csv`.
+32. `scripts/32_sentinel2_analysis.py` — Sentinel-2 trajectories by region, agreement with the
+    NAIP index, the effect of the NAIP acquisition dates, and Equation (6) with the Sentinel-2
+    greenness change. Writes `s2_*.csv`.
+33. `scripts/33_hurricane_revision.py` — `rain` (Earth Engine): gridMET storm rainfall per cell
+    and event; `analysis`: wind and rainfall fitted separately and together, and placebo slopes
+    from the 136 storm-free calendar months of 2001–2020 with enough data. Writes
+    `hurricane_rain.csv`, `hurricane_rain_wind.csv`, `hurricane_placebo_extended.csv`.
+35. `scripts/35_fig_s1_sentinel2.py` — Supplementary Figure S1 (Sentinel-2 winter NDVI).
+36. `scripts/36_build_supplement.py` — builds the Supplementary Materials (Word) from
+    `manuscript/supplement_text.md` and the outputs of scripts 12–35 (Tables S1–S10).
+
+```bash
+python scripts/12_validate_tower.py && python scripts/13_fig_tower.py
+EE_PROJECT=<project> python scripts/27_sentinel2_greenness.py
+EE_PROJECT=<project> python scripts/28_cdl_citrus_area.py
+EE_PROJECT=<project> python scripts/29_reference_points.py sample
+python scripts/29_reference_points.py score
+EE_PROJECT=<project> python scripts/30_wind_alternatives.py fetch
+python scripts/30_wind_alternatives.py build
+python scripts/31_revision_sensitivity.py    # all steps; name one to run it alone, e.g. blocks
+python scripts/32_sentinel2_analysis.py && python scripts/35_fig_s1_sentinel2.py
+EE_PROJECT=<project> python scripts/33_hurricane_revision.py rain
+python scripts/33_hurricane_revision.py analysis
+python scripts/36_build_supplement.py
+```
+
 Script 08 was redesigned: follow-up stops at the next event, nine placebo Septembers whose
 whole window is storm-free, months 0–6/7–12/13–24, spatial block-bootstrap CIs and a
 pre-event gradient check (`hurricane_gradient_summary*.csv`). The `pretrend` step adds the
@@ -219,4 +276,5 @@ field polygons once downloaded.
 - NOAA HURDAT2 (nhc.noaa.gov/data/hurdat, file `hurdat2-1851-2025-092326.txt` in
   `data/raw/hurdat/`) — tracks and wind radii for hurricane exposure.
 - USGS NWIS site 271042081462301 (2X4 Citrus Climate Station near Arcadia) — daily ET,
-  the only public citrus ET tower in Florida (Jia et al. 2007); used for validation.
+  5 May 2004 to 10 August 2010, the only public citrus ET tower in Florida (Jia et al. 2007);
+  used to evaluate OpenET.

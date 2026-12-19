@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use these data or code, please cite the article and this archive."
-title: "Data and code for: Evapotranspiration of Persistent Florida Citrus Groves during the Huanglongbing Era: Sensitivity to Reference Evapotranspiration and Links to Canopy and Soil Water Storage"
-version: "1.0"
-date-released: 2026-11-25
-doi: 10.5281/zenodo.24534652
+title: "Data and code for: Satellite Evapotranspiration of Persistent Florida Citrus Groves in the Huanglongbing Era: Reference ET, Canopy and Soil Water Storage"
+version: "1.1"
+date-released: 2026-12-18
+doi: 10.5281/zenodo.24534651
 license: [MIT, CC-BY-4.0]
 authors:
   - family-names: Rodrigues
     given-names: Hugo
     affiliation: "Range Cattle Research and Education Center, Institute of Food and Agricultural Sciences, University of Florida"
-keywords: [evapotranspiration, soil-plant-atmosphere continuum, OpenET, reference evapotranspiration, huanglongbing, hurricane, soil water storage, citrus, FAWN, gridMET, Florida]
+keywords: [evapotranspiration, remote sensing, Sentinel-2, NAIP, soil-plant-atmosphere continuum, OpenET, reference evapotranspiration, huanglongbing, hurricane, soil water storage, citrus, FAWN, gridMET, Florida]

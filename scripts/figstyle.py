@@ -53,8 +53,8 @@ def setup():
     mpl.rcParams.update({
         "font.family": "sans-serif",
         "font.sans-serif": ["Helvetica Neue", "Arial Unicode MS", "Arial", "DejaVu Sans"],
-        "font.size": 7.5, "axes.titlesize": 8, "axes.labelsize": 7.5,
-        "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
+        "font.size": 8.2, "axes.titlesize": 8.6, "axes.labelsize": 8.2,
+        "xtick.labelsize": 7.8, "ytick.labelsize": 7.8, "legend.fontsize": 7.8,
         "axes.edgecolor": AXIS, "axes.linewidth": 0.7, "axes.labelcolor": INK,
         "axes.titlecolor": INK, "axes.titleweight": "regular", "axes.titlelocation": "left",
         "axes.titlepad": 6, "axes.spines.top": False, "axes.spines.right": False,
@@ -78,15 +78,15 @@ def panel(ax, letter, title=None, sub=None):
     ax.set_title("")
     up = 11 if sub else 3
     ax.annotate(letter, xy=(0, 1), xycoords="axes fraction", xytext=(0, up),
-                textcoords="offset points", ha="left", va="bottom", fontsize=8.5, color=INK,
+                textcoords="offset points", ha="left", va="bottom", fontsize=9.2, color=INK,
                 weight="bold", annotation_clip=False)
     if title:
         ax.annotate(title, xy=(0, 1), xycoords="axes fraction", xytext=(9, up),
-                    textcoords="offset points", ha="left", va="bottom", fontsize=8,
+                    textcoords="offset points", ha="left", va="bottom", fontsize=8.6,
                     color=INK, annotation_clip=False)
     if sub:
         ax.annotate(sub, xy=(0, 1), xycoords="axes fraction", xytext=(0, 2.5),
-                    textcoords="offset points", ha="left", va="bottom", fontsize=6.3,
+                    textcoords="offset points", ha="left", va="bottom", fontsize=7.2,
                     color=MUTED, annotation_clip=False)
 
 

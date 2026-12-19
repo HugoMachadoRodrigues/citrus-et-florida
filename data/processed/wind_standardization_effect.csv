@@ -1,0 +1,6 @@
+scale,n,mean_diff_pct,abs_diff_median_pct,abs_diff_p90_pct,r
+daily,203208,1.277,4.083,13.742,0.980
+monthly,6699,1.100,2.982,8.511,0.992
+annual,505,1.139,2.850,6.127,0.861
+annual 2000-2005,52,-5.028,,,
+annual 2019-2025,67,4.283,,,

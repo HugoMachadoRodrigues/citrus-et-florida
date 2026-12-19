@@ -1,0 +1,11 @@
+item,numerator,denominator,denominator_note,share_pct
+"cell-months with interpolated ETo (FAWN, wind-standardized)",526377,529776,1698 cells x 312 months (2000-2025),99.358
+cell-months with interpolated ETo (FAWN),523474,529776,1698 cells x 312 months (2000-2025),98.810
+cell-months passing the valid-pixel rule (ensemble ET),517754,529776,1698 cells x 312 months,97.731
+cell-years retained (ET and full-year ETo under all four scenarios),43664,44148,1698 cells x 26 years,98.904
+retained cell-years with 12 valid ET months,36634,43664,retained cell-years,83.900
+retained cell-years with at least one gap-filled ETo month (any FAWN scenario),4038,43664,retained cell-years,9.248
+"cell-years with 1-4 missing ETo months before filling (FAWN, wind-standardized)",2749,44148,1698 cells x 26 years,6.227
+"cell-years with more than 4 missing ETo months (FAWN, wind-standardized)",6,44148,1698 cells x 26 years,0.014
+cell-years with 1-4 missing ETo months before filling (FAWN),4044,44148,1698 cells x 26 years,9.160
+cell-years with more than 4 missing ETo months (FAWN),6,44148,1698 cells x 26 years,0.014

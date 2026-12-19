@@ -33,7 +33,8 @@ AGRI_DOT = MS / "template" / "agriculture-template.dot"
 TEMPLATE = MS / "template" / "land-template.docx"
 BACK_MATTER = ("Supplementary Materials:", "Author Contributions:", "Funding:",
                "Institutional Review Board Statement:", "Informed Consent Statement:",
-               "Data Availability Statement:", "Acknowledgments:", "Conflicts of Interest:")
+               "Data Availability Statement:", "Acknowledgments:", "Conflicts of Interest:",
+               "Abbreviations:")
 
 CITE = re.compile(r"\[(\d+(?:\s*[,–-]\s*\d+)*)\](?!\()")
 

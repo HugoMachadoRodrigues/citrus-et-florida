@@ -1,0 +1,5 @@
+group,cells,doy_p10,doy_p90,pp_per_10_days,lo,hi
+All (region effects),1698,7.000,57.000,-0.059,-1.257,0.906
+Indian River,217,9.000,57.000,1.335,-0.086,2.410
+Ridge,520,7.000,45.000,-1.396,-2.569,-0.771
+Southwest Flatwoods,961,29.000,60.000,0.725,-1.912,2.197

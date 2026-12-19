@@ -41,14 +41,14 @@ def main():
         p = g[g["period"] == PERIODS[0]].sort_values("month")
         ax.plot(p["month"], p["kc_ifas"], color=fs.ACCENT, lw=1.5, ls=(0, (4, 2)), zorder=4)
         gp = gap[(gap["region"] == reg) & (gap["period"] == "2021-2025")].iloc[0]
-        sub = (f"UF/IFAS − ET, 2021–25: {gp['gap_pct']:+.0f}% "
+        sub = (f"UF/IFAS − ET: {gp['gap_pct']:+.0f}% "
                f"({gp['gap_mm']:+.0f} mm)").replace("-", "−")
         ax.set_xticks(range(1, 13))
         ax.set_xticklabels(MONTHS)
         ax.set_xlim(0.6, 12.4)
         ax.tick_params(axis="x", length=0)
         fs.panel(ax, letter, fs.REGION_SHORT[reg], sub)
-    axes[0].text(4, 1.235, "dry season", fontsize=6, color=fs.MUTED, ha="center", va="top")
+    axes[0].text(4, 1.235, "dry season", fontsize=7, color=fs.MUTED, ha="center", va="top")
     axes[0].set_ylim(0.55, 1.25)
     axes[0].set_ylabel("K$_{c,act}$ (ET / ET$_0$, FAWN wind-std.)")
     h = [Line2D([], [], color=fs.ORDINAL[k], lw=1.9 if k == 2 else 1.3, label=PLABEL[k])
@@ -57,7 +57,7 @@ def main():
                     label="Historical UF/IFAS K$_c$ (mature trees)"))
     h.append(plt.Rectangle((0, 0), 1, 1, color=fs.ORDINAL[2], alpha=0.12, lw=0,
                            label="±1 SD across 2021–2025"))
-    fig.legend(handles=h, loc="lower center", ncol=5, fontsize=6.5, bbox_to_anchor=(0.5, 0.0),
+    fig.legend(handles=h, loc="lower center", ncol=5, fontsize=7.4, bbox_to_anchor=(0.5, 0.0),
                columnspacing=1.2, handletextpad=0.4)
     fs.save(fig, "fig_kc_vs_ifas")
 

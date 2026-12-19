@@ -1,0 +1,25 @@
+case,region,contrast,dln_et,dln_eto,dln_kc,et_lo,et_hi,kc_lo,kc_hi,et_lo_iid,et_hi_iid,kc_lo_iid,kc_hi_iid,et_lo_spatial,et_hi_spatial,kc_lo_spatial,kc_hi_spatial
+main (ratio to the cell's whole-record climatology),All,recent,-3.791,4.059,-7.849,-6.870,-0.896,-12.118,-3.269,-6.524,-0.879,-12.151,-3.084,-5.186,-2.341,-9.098,-6.421
+main (ratio to the cell's whole-record climatology),All,long,-3.409,1.548,-4.956,-7.329,0.570,-10.832,1.375,-6.827,-0.050,-10.104,0.428,,,,
+main (ratio to the cell's whole-record climatology),Ridge,recent,-6.128,2.996,-9.124,-10.834,-1.045,-15.470,-1.571,-11.048,-0.790,-15.935,-1.369,-7.638,-5.150,-10.591,-8.173
+main (ratio to the cell's whole-record climatology),Ridge,long,-6.532,2.155,-8.688,-12.596,-0.016,-17.055,1.026,-11.850,-1.412,-16.012,-1.216,,,,
+main (ratio to the cell's whole-record climatology),Southwest Flatwoods,recent,-3.361,3.693,-7.054,-5.988,-0.886,-10.823,-2.878,-5.800,-0.816,-11.014,-2.886,-5.325,-1.183,-8.996,-4.885
+main (ratio to the cell's whole-record climatology),Southwest Flatwoods,long,-2.374,0.985,-3.360,-5.917,1.464,-8.676,2.062,-5.370,0.904,-8.305,1.460,,,,
+ratio to the 5-year climatology centred on the year,All,recent,-3.795,4.059,-7.854,-6.668,-0.970,-12.077,-3.120,-6.570,-0.936,-12.244,-3.139,-5.130,-2.336,-9.179,-6.453
+ratio to the 5-year climatology centred on the year,All,long,-3.339,1.548,-4.886,-7.245,0.724,-10.576,1.402,-6.736,-0.009,-9.986,0.191,,,,
+ratio to the 5-year climatology centred on the year,Ridge,recent,-6.150,2.996,-9.146,-11.208,-1.100,-15.743,-1.643,-10.772,-1.412,-15.793,-1.994,-7.753,-5.151,-10.754,-8.206
+ratio to the 5-year climatology centred on the year,Ridge,long,-6.462,2.155,-8.618,-12.687,0.056,-17.282,1.016,-11.810,-0.994,-16.546,-1.133,,,,
+ratio to the 5-year climatology centred on the year,Southwest Flatwoods,recent,-3.361,3.693,-7.053,-5.995,-0.806,-10.680,-2.694,-5.805,-0.882,-10.857,-2.915,-5.279,-1.167,-8.943,-4.848
+ratio to the 5-year climatology centred on the year,Southwest Flatwoods,long,-2.289,0.985,-3.274,-6.042,1.390,-8.688,2.133,-5.510,1.050,-7.725,1.564,,,,
+missing months filled with the 5-year calendar-month mean,All,recent,-3.778,4.059,-7.837,-6.937,-0.911,-12.159,-3.010,-6.504,-0.942,-12.115,-3.213,-5.149,-2.214,-9.156,-6.310
+missing months filled with the 5-year calendar-month mean,All,long,-3.319,1.548,-4.867,-7.256,0.714,-10.972,1.323,-6.810,0.179,-10.081,0.552,,,,
+missing months filled with the 5-year calendar-month mean,Ridge,recent,-6.149,2.996,-9.145,-11.063,-1.447,-15.756,-1.864,-11.066,-1.184,-15.982,-1.494,-7.650,-5.141,-10.596,-8.187
+missing months filled with the 5-year calendar-month mean,Ridge,long,-6.481,2.155,-8.636,-12.633,-0.314,-17.636,0.412,-11.894,-1.166,-16.207,-0.921,,,,
+missing months filled with the 5-year calendar-month mean,Southwest Flatwoods,recent,-3.335,3.693,-7.027,-5.954,-0.758,-10.632,-2.823,-5.736,-0.787,-11.090,-2.854,-5.268,-1.215,-8.933,-4.933
+missing months filled with the 5-year calendar-month mean,Southwest Flatwoods,long,-2.248,0.985,-3.234,-5.813,1.520,-8.539,2.287,-5.170,0.882,-7.806,1.323,,,,
+complete years only (12 valid ET months),All,recent,-3.579,4.091,-7.670,-6.728,-0.614,-11.950,-2.855,-6.549,-0.342,-11.940,-2.671,-5.108,-2.087,-9.173,-6.118
+complete years only (12 valid ET months),All,long,-2.653,1.628,-4.281,-6.636,1.363,-10.317,1.824,-6.181,0.670,-9.644,0.775,,,,
+complete years only (12 valid ET months),Ridge,recent,-6.736,2.883,-9.619,-11.945,-1.562,-16.552,-2.284,-11.629,-1.556,-16.632,-1.896,-8.456,-5.322,-11.286,-8.134
+complete years only (12 valid ET months),Ridge,long,-6.929,2.119,-9.048,-13.146,-0.332,-17.961,0.271,-12.435,-1.365,-16.950,-1.268,,,,
+complete years only (12 valid ET months),Southwest Flatwoods,recent,-3.399,3.728,-7.127,-6.099,-0.927,-10.876,-2.926,-5.964,-0.738,-10.924,-2.902,-5.434,-1.421,-9.093,-5.106
+complete years only (12 valid ET months),Southwest Flatwoods,long,-1.897,1.082,-2.979,-5.569,2.121,-8.223,2.718,-5.038,1.335,-7.663,1.729,,,,

@@ -85,13 +85,15 @@ def main():
         ax.spines["bottom"].set_bounds(1999.5, 2025.5)
     ax2.set_xticks(range(2000, 2026, 5))
     ylim = ax1.get_ylim()
+    ylim = (ylim[0], ylim[1] + 0.12 * (ylim[1] - ylim[0]))  # headroom for the event labels
+    ax1.set_ylim(ylim)
     for y, name in ((2004.5, "2004–05\nstorms"), (2017, "Irma"), (2022, "Ian"),
                     (2024, "Helene,\nMilton")):
-        ax1.text(y, ylim[1], name, fontsize=5.6, color=fs.MUTED, ha="center", va="top")
+        ax1.text(y, ylim[1], name, fontsize=7, color=fs.MUTED, ha="center", va="top")
     ax1.text(fs.HLB_YEAR + 0.25, ylim[0] + 0.03 * (ylim[1] - ylim[0]), "HLB confirmed",
-             fontsize=5.8, color=fs.MUTED, va="bottom")
+             fontsize=7, color=fs.MUTED, va="bottom")
     ax2.annotate("dotted: 2015–2019 and\n2021–2025 means", xy=(2017, 0.0), xycoords=("data", "axes fraction"),
-                 xytext=(2010.2, 0.05), textcoords=("data", "axes fraction"), fontsize=6,
+                 xytext=(2010.2, 0.05), textcoords=("data", "axes fraction"), fontsize=7,
                  color=fs.MUTED, va="bottom")
     fs.panel(ax1, "a", "Annual ET by region",
              "OpenET ensemble; bands: 95% spatial block-bootstrap intervals")

@@ -48,11 +48,11 @@ def main():
         ax.set_xlim(1999.5, 2029.8)
         ax.set_xticks([2000, 2005, 2010, 2015, 2020, 2025])
         ax.spines["bottom"].set_bounds(1999.5, 2025.5)
-    ax1.text(fs.HLB_YEAR + 0.3, 1755, "HLB confirmed", fontsize=6, color=fs.MUTED, va="top")
-    ax1.text(2004, 1755, "2004–05\nstorms", fontsize=6, color=fs.MUTED, va="top", ha="right")
+    ax1.text(fs.HLB_YEAR + 0.3, 1755, "HLB confirmed", fontsize=7, color=fs.MUTED, va="top")
+    ax1.text(2004, 1755, "2004–05\nstorms", fontsize=7, color=fs.MUTED, va="top", ha="right")
     plt.setp(ax1.get_xticklabels(), visible=False)
-    fs.label_ends(ax1, ends1, 2025.3, min_gap=48, dx=0.5, fontsize=6.5)
-    fs.label_ends(ax2, ends2, 2025.3, min_gap=0.03, dx=0.5, fontsize=6.5)
+    fs.label_ends(ax1, ends1, 2025.3, min_gap=48, dx=0.5, fontsize=7.4)
+    fs.label_ends(ax2, ends2, 2025.3, min_gap=0.03, dx=0.5, fontsize=7.4)
     ax1.set_ylim(1000, 1760)
     ax1.set_ylabel("Reference ET, ET$_0$ (mm yr$^{-1}$)")
     ax2.set_ylim(0.58, 1.05)
@@ -82,10 +82,10 @@ def main():
     ax3.grid(axis="x", color=fs.GRID, lw=0.6)
     ax3.tick_params(axis="y", length=0)
     ax3.set_xlabel("Trend, 2000–2025 (% per decade)")
-    ax3.legend(loc="lower left", fontsize=6.5, handletextpad=0.2, borderaxespad=0.3,
+    ax3.legend(loc="lower left", fontsize=7.4, handletextpad=0.2, borderaxespad=0.3,
                bbox_to_anchor=(0.0, 0.0))
     ax3.annotate("FAWN wind: −22% per decade\nERA5-Land, same points: −3%", xy=(-22, -0.22), xytext=(-31, 0.42),
-                 fontsize=6.2, color=fs.INK_2, arrowprops=dict(arrowstyle="-", color=fs.MUTED, lw=0.6))
+                 fontsize=7.2, color=fs.INK_2, arrowprops=dict(arrowstyle="-", color=fs.MUTED, lw=0.6))
     ax3.set_xlim(-32, 9)
     ax3.set_ylim(len(DRIVERS) - 0.6, -0.55)
     ax3.spines["left"].set_visible(False)

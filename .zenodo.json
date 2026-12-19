@@ -1,14 +1,14 @@
 {
   "upload_type": "dataset",
-  "title": "Data and code for: Evapotranspiration of Persistent Florida Citrus Groves during the Huanglongbing Era: Sensitivity to Reference Evapotranspiration and Links to Canopy and Soil Water Storage",
-  "version": "1.0",
+  "title": "Data and code for: Satellite Evapotranspiration of Persistent Florida Citrus Groves in the Huanglongbing Era: Reference ET, Canopy and Soil Water Storage",
+  "version": "1.1",
   "creators": [
     {
       "name": "Rodrigues, Hugo",
       "affiliation": "Range Cattle Research and Education Center, Institute of Food and Agricultural Sciences, University of Florida"
     }
   ],
-  "description": "Scripts, derived data and figures that reproduce every number, table and figure of the article \"Evapotranspiration of Persistent Florida Citrus Groves during the Huanglongbing Era: Sensitivity to Reference Evapotranspiration and Links to Canopy and Soil Water Storage\", submitted to Land (MDPI), Special Issue \"Monitoring and Modelling the Water and Carbon Dynamics in the Soil-Plant-Atmosphere Continuum\". The archive reconstructs 2000-2025 OpenET v2.1 evapotranspiration for 1698 one-kilometre cells (87,225 ha) of persistent Florida citrus groves under four reference evapotranspiration scenarios (raw and bias-corrected gridMET; FAWN station ET0 with measured and with standardized wind), with validation at the USGS citrus ET tower near Arcadia, hurricane wind exposure from HURDAT2, a comparison with the historical UF/IFAS crop coefficients, a NAIP canopy index and gNATSGO soil water storage. Google Earth Engine inputs are not redistributed; their identifiers are given in README.md and in the scripts. WORKFLOW.md describes each script and the order of execution. Code: MIT License (LICENSE-CODE). Data and figures: CC BY 4.0 (LICENSE-DATA).",
+  "description": "Scripts, derived data and figures that reproduce every number, table and figure of the article \"Satellite Evapotranspiration of Persistent Florida Citrus Groves in the Huanglongbing Era: Reference ET, Canopy and Soil Water Storage\" (Land, MDPI, manuscript land-4762742; Special Issue \"Monitoring and Modelling the Water and Carbon Dynamics in the Soil-Plant-Atmosphere Continuum\") and of its Supplementary Materials. Version 1.1 corresponds to the first revision of the manuscript; version 1.0 corresponds to the submitted manuscript. The archive reconstructs 2000-2025 OpenET v2.1 evapotranspiration (ensemble and six models) for 1698 one-kilometre cells (87,225 ha) of persistent Florida citrus groves under four reference evapotranspiration scenarios (raw and bias-corrected gridMET; FAWN station ET0 with measured and with standardized wind) and four alternative treatments of the FAWN wind record. It includes the evaluation against the full 2004-2010 record of the USGS citrus ET tower near Arcadia, hurricane exposure from HURDAT2 wind fields and gridMET storm rainfall with an extended placebo set, a comparison with the historical UF/IFAS crop coefficients, a NAIP canopy index with 240 interpreted reference points, Sentinel-2 winter greenness, CDL and NASS citrus areas, gNATSGO soil water storage, and the sensitivity analyses of the revision. Google Earth Engine inputs are not redistributed; their identifiers are given in README.md and in the scripts. WORKFLOW.md describes each script and the order of execution. Code: MIT License (LICENSE-CODE). Data and figures: CC BY 4.0 (LICENSE-DATA).",
   "access_right": "open",
   "license": "cc-by-4.0",
   "keywords": [
@@ -22,6 +22,9 @@
     "citrus",
     "FAWN",
     "gridMET",
-    "Florida"
+    "Florida",
+    "Sentinel-2",
+    "NAIP",
+    "remote sensing"
   ]
 }

@@ -1,0 +1,5 @@
+region,cells,dnaip_pp,ds2_flight_x100,ds2_winter_x100,date_part_x100,r_dnaip_ds2_flight,r_dnaip_ds2_winter,r_dnaip_date_part,share_cells_dnaip_neg,share_cells_ds2_winter_neg
+All,1680,-11.4142,-11.8795,-4.6995,-7.1800,0.6693,0.4640,0.4385,0.8720,0.7887
+Indian River,217,-7.4094,-11.4233,-6.0844,-5.3388,0.4784,0.4469,0.2752,0.7281,0.8295
+Ridge,507,-7.1422,-8.4975,-4.3597,-4.1379,0.4903,0.4257,0.2137,0.8442,0.8501
+Southwest Flatwoods,956,-14.7306,-13.8205,-4.5337,-9.2868,0.7279,0.5293,0.4196,0.9195,0.7469

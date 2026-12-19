@@ -1,0 +1,7 @@
+region,var,lag1,lag2
+All,kc,0.513,0.180
+All,et_mm,0.375,-0.226
+Ridge,kc,0.475,-0.012
+Ridge,et_mm,0.373,-0.191
+Southwest Flatwoods,kc,0.474,0.241
+Southwest Flatwoods,et_mm,0.404,-0.049

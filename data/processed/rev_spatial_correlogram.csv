@@ -1,0 +1,29 @@
+group,dist_lo_km,dist_hi_km,pairs,corr
+All,0,2,4336,0.476
+All,2,5,15503,0.217
+All,5,10,33067,0.072
+All,10,20,79909,0.001
+All,20,40,204785,-0.013
+All,40,80,369432,-0.009
+All,80,160,676194,0.001
+Ridge,0,2,1302,0.370
+Ridge,2,5,4510,0.217
+Ridge,5,10,8990,0.062
+Ridge,10,20,20187,-0.029
+Ridge,20,40,41378,-0.017
+Ridge,40,80,45436,-0.022
+Ridge,80,160,12993,0.000
+Southwest Flatwoods,0,2,2432,0.521
+Southwest Flatwoods,2,5,8773,0.235
+Southwest Flatwoods,5,10,19343,0.060
+Southwest Flatwoods,10,20,48247,0.009
+Southwest Flatwoods,20,40,108717,-0.017
+Southwest Flatwoods,40,80,106971,-0.022
+Southwest Flatwoods,80,160,165139,-0.006
+Indian River,0,2,595,0.454
+Indian River,2,5,2187,0.095
+Indian River,5,10,4527,0.108
+Indian River,10,20,7661,-0.102
+Indian River,20,40,7132,-0.053
+Indian River,40,80,903,0.094
+Indian River,80,160,203,0.003

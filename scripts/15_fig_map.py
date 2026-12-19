@@ -114,7 +114,7 @@ def main():
         if seg.empty:
             continue
         i = (seg["lat"] - label_at[sid]).abs().idxmin()
-        ax.text(seg.loc[i, "lon"] + 0.05, seg.loc[i, "lat"], names[sid], fontsize=6,
+        ax.text(seg.loc[i, "lon"] + 0.05, seg.loc[i, "lat"], names[sid], fontsize=7,
                 color=INK_2, va="center", zorder=7, clip_on=True, style="italic",
                 path_effects=HALO)
 
@@ -126,7 +126,7 @@ def main():
                facecolors="white", edgecolors=INK, lw=0.8, zorder=6)
     ax.scatter(*TOWER, marker="*", s=120, color=fs.ACCENT, edgecolors="white", lw=0.6, zorder=8)
     ax.annotate("USGS ET tower", TOWER, xytext=(-14, -20), textcoords="offset points",
-                fontsize=6, color=INK, ha="right", zorder=9, path_effects=HALO)
+                fontsize=7, color=INK, ha="right", zorder=9, path_effects=HALO)
 
     # Region names next to their groves.
     for r, (lon, lat, ha) in {"Ridge": (-81.22, 27.17, "left"),
@@ -143,9 +143,9 @@ def main():
     bx.barh(range(3), area.values / 1000, color=[REGION_COLORS[r] for r in area.index],
             height=0.62)
     for i, (r, v) in enumerate(area.items()):
-        bx.text(v / 1000 + 1, i, f"{v / 1000:.1f}", va="center", fontsize=5.8, color=INK)
+        bx.text(v / 1000 + 1, i, f"{v / 1000:.1f}", va="center", fontsize=7, color=INK)
     bx.set_yticks(range(3))
-    bx.set_yticklabels(["SW Flatw.", "Ridge", "Indian R."], fontsize=5.8)
+    bx.set_yticklabels(["SW Flatw.", "Ridge", "Indian R."], fontsize=7)
     bx.invert_yaxis()
     bx.set_xlim(0, 62)
     bx.set_xticks([])
@@ -154,7 +154,7 @@ def main():
     bx.grid(False)
     for sp in bx.spines.values():
         sp.set_visible(False)
-    bx.set_title(f"Persistent citrus, 10$^3$ ha\n(total {area.sum() / 1000:.1f})", fontsize=6,
+    bx.set_title(f"Persistent citrus, 10$^3$ ha\n(total {area.sum() / 1000:.1f})", fontsize=7,
                  color=INK, loc="left", pad=2)
 
     # North arrow.
@@ -175,7 +175,7 @@ def main():
     km = 50 / (111.32 * np.cos(np.radians(25.8)))
     x0, y0 = EXTENT[1] - 0.15 - km, 25.78
     ax.plot([x0, x0 + km], [y0, y0], color=INK, lw=2, solid_capstyle="butt", zorder=9)
-    ax.text(x0 + km / 2, y0 + 0.07, "50 km", ha="center", fontsize=6.5, color=INK, zorder=9)
+    ax.text(x0 + km / 2, y0 + 0.07, "50 km", ha="center", fontsize=7.4, color=INK, zorder=9)
 
     handles = [Patch(color=c, label=f"{r}") for r, c in REGION_COLORS.items()] + [
         Line2D([], [], marker="^", ls="none", color=INK, markersize=5,
@@ -186,9 +186,9 @@ def main():
                label="USGS citrus ET tower"),
         Line2D([], [], color=TRACK, lw=1.0, ls=(0, (5, 2)), label="Hurricane track"),
     ]
-    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=6.6,
+    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=7.4,
                bbox_to_anchor=(0.5, -0.005), columnspacing=1.2, handletextpad=0.5,
-               title="1-km cells with ≥ 25% persistent citrus, by region", title_fontsize=6.6)
+               title="1-km cells with ≥ 25% persistent citrus, by region", title_fontsize=7.4)
     fig.subplots_adjust(bottom=0.14)
     for sp in ax.spines.values():
         sp.set_visible(True)

@@ -1,0 +1,23 @@
+family,case,level_pct,estimate,lo,hi,et_estimate,et_lo,et_hi
+ETo scenarios x region (8),"FAWN, wind-standardized / All",99.375,-7.849,-13.136,-1.360,,,
+ETo scenarios x region (8),"FAWN, wind-standardized / Ridge",99.375,-9.124,-16.934,1.324,,,
+ETo scenarios x region (8),FAWN / All,99.375,-7.196,-12.700,-0.679,,,
+ETo scenarios x region (8),FAWN / Ridge,99.375,-8.724,-16.902,0.994,,,
+ETo scenarios x region (8),"gridMET, OpenET bias-corrected / All",99.375,-6.122,-10.749,-1.497,,,
+ETo scenarios x region (8),"gridMET, OpenET bias-corrected / Ridge",99.375,-8.068,-14.535,-1.283,,,
+ETo scenarios x region (8),"gridMET, raw / All",99.375,-5.767,-10.477,-1.138,,,
+ETo scenarios x region (8),"gridMET, raw / Ridge",99.375,-7.763,-14.316,-1.395,,,
+OpenET products x region (14),ensemble / All,99.643,-8.086,-13.376,-1.497,-3.939,-7.989,-0.005
+OpenET products x region (14),ensemble / Ridge,99.643,-9.363,-17.542,1.145,-6.371,-12.916,0.353
+OpenET products x region (14),disalexi / All,99.643,-16.068,-26.676,-5.316,-11.921,-21.632,-3.754
+OpenET products x region (14),disalexi / Ridge,99.643,-19.145,-32.428,-5.853,-16.154,-27.692,-6.305
+OpenET products x region (14),eemetric / All,99.643,-5.684,-12.285,1.120,-1.537,-6.713,3.728
+OpenET products x region (14),eemetric / Ridge,99.643,-6.902,-14.200,3.909,-3.911,-10.200,3.853
+OpenET products x region (14),geesebal / All,99.643,-8.270,-15.363,-1.163,-4.123,-9.535,0.314
+OpenET products x region (14),geesebal / Ridge,99.643,-7.098,-17.813,6.235,-4.107,-13.443,6.157
+OpenET products x region (14),ptjpl / All,99.643,-7.720,-13.557,-0.928,-3.573,-8.811,1.368
+OpenET products x region (14),ptjpl / Ridge,99.643,-6.052,-15.185,5.253,-3.060,-10.534,5.129
+OpenET products x region (14),sims / All,99.643,-4.566,-8.171,0.667,-0.419,-3.197,2.439
+OpenET products x region (14),sims / Ridge,99.643,-5.415,-11.236,2.598,-2.424,-7.228,2.490
+OpenET products x region (14),ssebop / All,99.643,-8.000,-13.895,-0.227,-3.853,-8.752,1.084
+OpenET products x region (14),ssebop / Ridge,99.643,-8.463,-16.950,2.672,-5.472,-12.637,1.862

@@ -69,7 +69,7 @@ def main():
                       label="ET (same for every ET$_0$)")]
     handles += [Line2D([], [], marker=fs.ETO[s][2], color=fs.ETO[s][0], mec="white", ms=5,
                        lw=1.1, label=f"K$_{{c,act}}$ with {fs.ETO_SHORT[s]}") for s in SCEN]
-    fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=6.6,
+    fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=7.4,
                bbox_to_anchor=(0.53, -0.01), columnspacing=1.4, handletextpad=0.4)
     fs.save(fig, "fig_decomposition")
 

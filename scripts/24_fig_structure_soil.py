@@ -73,7 +73,7 @@ def main():
         ax1.plot(g.index, g.values, color=fs.REGION[r], lw=1.7, marker="o", ms=4, mec="white",
                  mew=0.6, zorder=3)
         ends.append((g.iloc[-1], fs.REGION_SHORT[r], fs.REGION[r]))
-    fs.label_ends(ax1, ends, 2023.15, min_gap=2.2, dx=0.35, fontsize=6.8)
+    fs.label_ends(ax1, ends, 2023.15, min_gap=2.2, dx=0.35, fontsize=7.6)
     ax1.set_xlim(2016.5, 2025.6)
     ax1.spines["bottom"].set_bounds(2016.5, 2023.5)
     ax1.set_xticks([2017, 2019, 2023])
@@ -106,12 +106,12 @@ def main():
     ax2.set_xlabel("Change in canopy index, 2017/19 to 2023 (pp)")
     ax2.set_ylabel("Change in ET, 2015–19 to\n2021–25 (100 × Δln)")
     ax2.annotate("Ridge: ET lower\nat zero canopy change", xy=(0, -4.5), xytext=(3, -15),
-                 fontsize=6, color=fs.INK_2,
+                 fontsize=7, color=fs.INK_2,
                  arrowprops=dict(arrowstyle="-", color=fs.MUTED, lw=0.6))
     h = [Line2D([], [], marker="o", ls="", color=fs.REGION[r], mec="white", ms=5,
                 label=fs.REGION_SHORT[r]) for r in TWO]
     h.append(Line2D([], [], color=fs.MUTED, ls=(0, (4, 2)), lw=1, label="Eq. (6) fit"))
-    ax2.legend(handles=h, loc="upper left", fontsize=6.3, handletextpad=0.3)
+    ax2.legend(handles=h, loc="upper left", fontsize=7.2, handletextpad=0.3)
     fs.panel(ax2, "b", "ET follows the canopy index", "dots: cells; markers: 5-pp bins, 95% block-bootstrap interval")
 
     # (c) Residual ET change: window x threshold rule.
@@ -134,7 +134,7 @@ def main():
         ax3.axhline(yb, color=fs.GRID, lw=0.8)
     fs.zero_line(ax3, "x")
     ax3.set_yticks(yticks)
-    ax3.set_yticklabels(ylabels, fontsize=6.6)
+    ax3.set_yticklabels(ylabels, fontsize=7.4)
     ax3.tick_params(axis="y", length=0)
     ax3.set_ylim(y - 0.4, -0.7)
     ax3.grid(axis="y", visible=False)
@@ -142,7 +142,7 @@ def main():
     ax3.set_xlabel("ET change at zero canopy change (100 × Δln)")
     h = [Line2D([], [], marker=mk, ls="", color=fs.INK_2, mec="white", ms=4.5, label=lab)
          for _, mk, lab in RULES]
-    ax3.legend(handles=h, title="Otsu threshold:", title_fontsize=6.2, fontsize=6.2, ncol=4,
+    ax3.legend(handles=h, title="Otsu threshold:", title_fontsize=7.2, fontsize=7.2, ncol=4,
                loc="upper center", bbox_to_anchor=(0.42, -0.2), handletextpad=0.15,
                columnspacing=0.8, alignment="left")
     fs.panel(ax3, "c", "Robustness by ET window and threshold", "Ridge (green) and SW Flatwoods (blue)")
@@ -160,18 +160,18 @@ def main():
             x = i + (k - 1) * 0.24
             ax4.plot([x, x], [r["et_lo"], r["et_hi"]], color=fs.ORDINAL[k], lw=1.3)
             ax4.scatter(x, r["dln_et"], s=26, color=fs.ORDINAL[k], edgecolor="white", lw=0.6, zorder=3)
-            ax4.text(x, r["et_hi"] + 0.4, f"n={int(r['cells'])}", fontsize=5.3, color=fs.MUTED,
+            ax4.text(x, r["et_hi"] + 0.4, f"n={int(r['cells'])}", fontsize=6.8, color=fs.MUTED,
                      ha="center", va="bottom")
     fs.zero_line(ax4)
     ax4.set_xticks(range(len(groups)))
     ax4.set_xticklabels([fs.REGION_SHORT[gn] for gn in groups])
     ax4.tick_params(axis="x", length=0)
     ax4.set_ylabel("Change in ET (100 × Δln)")
-    ax4.set_ylim(-9, 7)
+    ax4.set_ylim(-10.5, 7)
     h = [Line2D([], [], marker="o", ls="", color=fs.ORDINAL[k], mec="white", ms=5,
                 label=t.replace(" AWS", "")) for k, t in enumerate(terc)]
-    ax4.legend(handles=h, title="AWS 0–100 cm tercile", title_fontsize=6.2, fontsize=6.2, ncol=3,
-               loc="upper left", handletextpad=0.1, columnspacing=0.8)
+    ax4.legend(handles=h, title="AWS 0–100 cm tercile", title_fontsize=7.2, fontsize=7.2, ncol=3,
+               loc="lower right", handletextpad=0.1, columnspacing=0.8)
     ax4.set_xlim(-0.55, 2.45)
     fs.panel(ax4, "d", "Small canopy change, by soil storage", "cells with |Δ canopy index| ≤ 5 pp")
     fs.save(fig, "fig_structure_soil")
